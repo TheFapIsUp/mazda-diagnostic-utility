@@ -1,0 +1,12 @@
+Mazda CMU diagnostic summary
+Samples per test: 30
+CSV: /tmp/mazda-diag-19700101-003247.csv
+
+Average and maximum request times (milliseconds):
+RPM              average= 600.00 ms  max=1000.00 ms  samples=30
+SPEED            average= 366.67 ms  max=1000.00 ms  samples=30
+DISTANCE         average= 433.33 ms  max=1000.00 ms  samples=30
+ENGINE_LOAD      average= 600.00 ms  max=1000.00 ms  samples=30
+LEVER_POSITION   average= 500.00 ms  max=1000.00 ms  samples=30
+GPS              average= 266.67 ms  max=1000.00 ms  samples=30
+FULL_CYCLE       average=1900.00 ms  max=3000.00 ms  samples=30
