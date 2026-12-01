@@ -1,0 +1,2 @@
+location
+/jci/gui/apps/_speedometer/templates/SpeedoMeter
