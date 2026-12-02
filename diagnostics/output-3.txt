@@ -1,0 +1,160 @@
+========== CASDK 1-SECOND COLLECTOR ==========
+#!/bin/sh
+#
+# Custom Applications SDK for Mazda Connect Infotainment System
+#
+# A mini framework that allows to write custom applications for the Mazda Connect Infotainment System
+# that includes an easy to use abstraction layer to the JCI system.
+#
+# Written by Andreas Schwarz (http://github.com/flyandi/mazda-custom-applications-sdk)
+# Copyright (c) 2016. All rights reserved.
+#
+# WARNING: The installation of this application requires modifications to your Mazda Connect system.
+# If you don't feel comfortable performing these changes, please do not attempt to install this. You might
+# be ending up with an unusuable system that requires reset by your Dealer. You were warned!
+#
+# This program is free software: you can redistribute it and/or modify it under the terms of the
+# GNU General Public License as published by the Free Software Foundation, either version 3 of the
+# License, or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even
+# the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+# License for more details.
+#
+# You should have received a copy of the GNU General Public License along with this program.
+# If not, see http://www.gnu.org/licenses/
+#
+
+#
+# This updates the time sensitive tables with a refresh rate of 1 second
+#
+
+# Initialization
+OUTPUT=/tmp/root/casdk
+
+
+# GPS Position
+dbus-send --print-reply --address=unix:path=/tmp/dbus_service_socket --type=method_call --dest=com.jci.lds.data /com/jci/lds/data com.jci.lds.data.GetPosition > ${OUTPUT}-gps
+
+# Vehicle VDT Data
+echo "" > ${OUTPUT}-vdt
+
+smdb-read -v -n vdm_vdt_current_data -e VehicleSpeed >> ${OUTPUT}-vdt
+smdb-read -v -n vdm_vdt_current_data -e EngineSpeed >> ${OUTPUT}-vdt
+smdb-read -v -n vdm_vdt_current_data -e FuelGaugePosition >> ${OUTPUT}-vdt
+smdb-read -v -n vdm_vdt_current_data -e DR_IntakeAirTemp >> ${OUTPUT}-vdt
+smdb-read -v -n vdm_vdt_current_data -e Out-CarTemperature >> ${OUTPUT}-vdt
+smdb-read -v -n vdm_vdt_current_data -e EngClnt_Te_Actl >> ${OUTPUT}-vdt
+smdb-read -v -n vdm_vdt_current_data -e TransmChangeLeverPosition >> ${OUTPUT}-vdt
+smdb-read -v -n vdm -e PID_Drv1Dstnc_curr >> ${OUTPUT}-vdt
+smdb-read -v -n vdm -e Drv1AvlFuelE >> ${OUTPUT}-vdt
+
+========== CASDK 60-SECOND COLLECTOR ==========
+#!/bin/sh
+# 
+# Custom Applications SDK for Mazda Connect Infotainment System
+# 
+# A mini framework that allows to write custom applications for the Mazda Connect Infotainment System
+# that includes an easy to use abstraction layer to the JCI system.
+#
+# Written by Andreas Schwarz (http://github.com/flyandi/mazda-custom-applications-sdk)
+# Copyright (c) 2016. All rights reserved.
+# 
+# WARNING: The installation of this application requires modifications to your Mazda Connect system.
+# If you don't feel comfortable performing these changes, please do not attempt to install this. You might
+# be ending up with an unusuable system that requires reset by your Dealer. You were warned!
+#
+# This program is free software: you can redistribute it and/or modify it under the terms of the 
+# GNU General Public License as published by the Free Software Foundation, either version 3 of the
+# License, or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even 
+# the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+# License for more details.
+# 
+# You should have received a copy of the GNU General Public License along with this program. 
+# If not, see http://www.gnu.org/licenses/
+#
+
+# 
+# This updates the less frequent values with an update rate of 60s
+#
+
+# Initialization
+OUTPUT=/tmp/root/casdk
+
+# Vehicle VDM PID Data
+smdb-read -v -n vdm_vdt_pid_data > ${OUTPUT}-vdtpid
+
+# Vehicle VDT Current Data
+smdb-read -v -n vdm_vdt_current_data > ${OUTPUT}-vdtcurrent
+
+
+
+========== CASDK ONE-TIME COLLECTOR ==========
+#!/bin/sh
+# 
+# Custom Applications SDK for Mazda Connect Infotainment System
+# 
+# A mini framework that allows to write custom applications for the Mazda Connect Infotainment System
+# that includes an easy to use abstraction layer to the JCI system.
+#
+# Written by Andreas Schwarz (http://github.com/flyandi/mazda-custom-applications-sdk)
+# Copyright (c) 2016. All rights reserved.
+# 
+# WARNING: The installation of this application requires modifications to your Mazda Connect system.
+# If you don't feel comfortable performing these changes, please do not attempt to install this. You might
+# be ending up with an unusuable system that requires reset by your Dealer. You were warned!
+#
+# This program is free software: you can redistribute it and/or modify it under the terms of the 
+# GNU General Public License as published by the Free Software Foundation, either version 3 of the
+# License, or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even 
+# the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+# License for more details.
+# 
+# You should have received a copy of the GNU General Public License along with this program. 
+# If not, see http://www.gnu.org/licenses/
+#
+
+# 
+# This updates the one time loaded table
+#
+
+# Initialization
+OUTPUT=/tmp/root/casdk
+
+# Vehicle VDT History Data - disabled currently
+smdb-read -v -n vdm_vdt_history_data > ${OUTPUT}-vdthistory
+
+# Vehicle VDT Settings
+smdb-read -v -n vdm_vdt_settings_data > ${OUTPUT}-vdtsettings
+
+# Vehicle IDM Data
+smdb-read -v -n vdm_idm > ${OUTPUT}-idm
+
+# Vehicle IDM History
+smdb-read -v -n vdm_idm_history > ${OUTPUT}-idmhistory
+
+
+========== CASDK MAIN SCRIPT ==========
+_AIO_VER=2.8.4
+_CASDK_VER=0.0.5
+
+========== CASDK RUNTIME ENTRY POINTS ==========
+/tmp/mnt/resources/aio/mzd-casdk/js/customApp.js:70:framework.registerAppLoaded("custom", null, false);
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:226:      this.subscribe(VehicleData.general.region, function(value, payload) {
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:232:      this.__region = CustomApplicationDataHandler.get(VehicleData.general.region, 'eu').value;
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:1085:var VehicleDataBrand = {
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:1089:var VehicleDataVehicleType = {
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:1100:var VehicleDataRegion = {
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:1108: * (VehicleData) a collection of useful mappings
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:1111:var VehicleData = {
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:1118:    brand: { id: 'VDSBrand', friendlyName: 'Vehicle Brand', input: 'list', values: VehicleDataBrand },
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:1119:    type: { id: 'VDSVehicle_Type', friendlyName: 'Vehicle Type', input: 'list', values: VehicleDataVehicleType },
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:1120:    region: { id: 'SYSRegion', friendlyName: 'Region', input: 'list', values: VehicleDataRegion },
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:1436:      CustomApplicationsHandler.notifyDataChange(id, this.data[id]);
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:1469:        if (CustomApplicationsHandler.currentApplicationId) {
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:2325: * (CustomApplicationsHandler)
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:2330:var CustomApplicationsHandler = {
