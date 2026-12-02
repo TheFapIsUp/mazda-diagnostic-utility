@@ -1,0 +1,41 @@
+   */
+  onControllerEvent: function(eventId) {
+    switch (eventId) {
+      case this.SELECT:
+        if (this.screenOff) {
+          $('#lighting').css({ opacity: this.screenOpacity, zIndex: '' });
+        } else {
+          $('#lighting').css({ opacity: 1, zIndex: '2000' });
+        }
+        this.screenOff = !this.screenOff
+        break;
+      case this.CW:
+        this.screenOpacity = this.screenOpacity - 0.1;
+        if (this.screenOpacity < 0)
+          this.screenOpacity = 0;
+        $('#lighting').css({ opacity: this.screenOpacity });
+        break;
+      case this.CCW:
+        this.screenOpacity = this.screenOpacity + 0.1;
+        if (this.screenOpacity > 1)
+          this.screenOpacity = 1;
+        $('#lighting').css({ opacity: this.screenOpacity });
+        break;
+      case this.UP:
+        this.showSB = !this.showSB;
+        framework.common.statusBar.setVisible("slide", this.showSB);
+        $('.StatusBarCtrlAppName').text("Clock")
+        $('.StatusBarCtrlDomainIcon').css({ "backgroundImage": "url(apps/custom/apps/app.clock/app.png)" });
+        framework.common.statusBar.divElt.style.visibility = this.showSB;
+        break;
+      case this.DOWN:
+        this.showBG = !this.showBG;
+        $('[app="app.clock"]').css({ background: (this.showBG ? '' : 'none') });
+        break;
+      default:
+
+    }
+  },
+
+
+})); /** EOF **/

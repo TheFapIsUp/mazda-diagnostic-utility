@@ -1,0 +1,19 @@
+247:        this.canvas = $("<div/>").addClass("CustomApplicationCanvas").attr("app", this.id);
+250:        this.canvas.on("click touchend", "[contextIndex]", function() {
+367:      // add to canvas
+368:      this.canvas.appendTo(parent);
+387:      // clear canvas
+388:      if (this.canvas) {
+389:        this.canvas.detach();
+419:      this.canvas.remove();
+421:      this.canvas = null;
+591:      return this.getSetting('statusbar');
+595:      return this.getSetting('statusbarTitle') || this.getTitle();
+600:      var icon = this.getSetting('statusbarIcon');
+609:      return this.getSetting('statusbarHideHomeButton') === true ? false : true;
+764:     * creates a new jquery element and adds to the canvas
+771:      if (!preventAutoAppend) this.canvas.append(el);
+829:        var target = this.canvas.find(this.sprintr("[contextIndex={0}]", context.index));
+960:          target = this.canvas.find(this.sprintr("[contextIndex={0}]", this.__currentContextIndex));
+983:      this.canvas.find("[context]").attr("context", "lost");
+986:      var target = this.canvas.find(this.sprintr("[contextIndex={0}]", index)),
