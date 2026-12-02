@@ -16,11 +16,18 @@ cleanup() {
 trap cleanup EXIT
 trap 'exit 0' INT TERM
 
+uptime_ms() {
+  awk '{ printf "%.0f", $1 * 1000 }' /proc/uptime
+}
+
 while true; do
+  CYCLE_START=$(uptime_ms)
   if smdb-read -v -n vdm_vdt_current_data > "$CURRENT" 2>/dev/null &&
      smdb-read -v -n vdm > "$VDM" 2>/dev/null; then
+    CYCLE_END=$(uptime_ms)
+    CYCLE_MS=$((CYCLE_END - CYCLE_START))
     STAMP=$(date +%s)
-    cat "$CURRENT" "$VDM" | awk -v stamp="$STAMP" '
+    cat "$CURRENT" "$VDM" | awk -v stamp="$STAMP" -v stamp_ms="$CYCLE_END" -v cycle_ms="$CYCLE_MS" '
       {
         key = $1
         value = $NF
@@ -34,6 +41,8 @@ while true; do
 
         printf "{"
         printf "\"timestamp\":%s,", stamp
+        printf "\"timestamp_ms\":%s,", stamp_ms
+        printf "\"cycle_ms\":%s,", cycle_ms
         printf "\"speed_raw\":%s,", ("VehicleSpeed" in data ? data["VehicleSpeed"] : "null")
         printf "\"rpm\":%s,", rpm
         printf "\"rpm_raw\":%s,", ("EngineSpeed" in data ? data["EngineSpeed"] : "null")
