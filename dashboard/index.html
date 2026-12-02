@@ -2,8 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="viewport" content="width=800, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>Mazda Live Dashboard</title>
   <link rel="stylesheet" href="dashboard.css">
 </head>
@@ -16,7 +15,7 @@
 
     <section class="gauges">
       <article class="gauge-card speed-card">
-        <div class="gauge-heading"><span>VEHICLE SPEED</span><span class="unit">KM/H</span></div>
+        <div class="gauge-heading"><span>VEHICLE SPEED</span><span class="unit">KM/H*</span></div>
         <div class="gauge-body">
           <div class="bar-track speed-track">
             <div class="bar-fill speed-fill" id="speedFill"></div>
@@ -48,12 +47,12 @@
 
     <section class="telemetry">
       <div class="telemetry-item"><span class="metric-label">COOLANT</span><strong id="coolantValue">--</strong><small>°C</small></div>
-      <div class="telemetry-item"><span class="metric-label">ENGINE LOAD</span><strong id="loadValue">--</strong><small>%</small></div>
-      <div class="telemetry-item gear-item"><span class="metric-label">GEAR</span><strong id="gearValue">--</strong><small>POSITION</small></div>
-      <div class="telemetry-item"><span class="metric-label">TRIP</span><strong id="tripValue">--</strong><small>KM</small></div>
-      <div class="telemetry-item"><span class="metric-label">STEERING</span><strong id="steeringValue">--</strong><small>°</small></div>
-      <div class="telemetry-item"><span class="metric-label">FUEL</span><strong id="fuelValue">--</strong><small>%</small></div>
-      <div class="telemetry-item"><span class="metric-label">ACCELERATOR</span><strong id="acceleratorValue">--</strong><small>%</small></div>
+      <div class="telemetry-item"><span class="metric-label">ENGINE LOAD</span><strong id="loadValue">--</strong><small>RAW</small></div>
+      <div class="telemetry-item gear-item"><span class="metric-label">GEAR CODE</span><strong id="gearValue">--</strong><small>RAW</small></div>
+      <div class="telemetry-item"><span class="metric-label">TRIP DATA</span><strong id="tripValue">--</strong><small>RAW</small></div>
+      <div class="telemetry-item"><span class="metric-label">STEERING</span><strong id="steeringValue">--</strong><small>RAW</small></div>
+      <div class="telemetry-item"><span class="metric-label">FUEL</span><strong id="fuelValue">--</strong><small>RAW</small></div>
+      <div class="telemetry-item"><span class="metric-label">ACCELERATOR</span><strong id="acceleratorValue">--</strong><small>RAW</small></div>
     </section>
     <footer class="footer"><span id="dataAge">Waiting for vehicle data</span><span>MAZDA CONNECT · DASHBOARD CONCEPT</span></footer>
   </main>
