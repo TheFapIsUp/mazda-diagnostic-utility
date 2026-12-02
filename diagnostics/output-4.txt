@@ -1,0 +1,24 @@
+========== AVAILABLE RUNTIMES ==========
+/usr/bin/awk
+/bin/sed
+/usr/bin/nc
+/jci/bin//smdb-read
+/usr/bin/dbus-send
+
+========== WEBSOCKETD ==========
+-rwxrwxrwx    1 root     root       5928064 Nov 16  2019 /jci/gui/addon-common/websocketd
+
+========== SMDB-READ OPTIONS ==========
+smdb-read - a command-line tool for reading from shared memory databases.
+
+smdb-read [<options>...] --baseName=<smdb> --entryName=[<entry>]
+
+Options:
+	-h, --help                          Outputs a brief help message.
+	-v, --verbose                       Displays name, type, and size of entries.
+	-n, --baseName                      Specifies the base name. This option is mandatory.
+	-e, --entryName                     Specifies the entry name.
+	-i, --integer-format=<format>       Specifies the base for displaying integer entries. Should be in the range 2-36. Default is 10.
+	-b, --binary-format=<format>        Specifies the display format of binary entries. Can be 'hex' or 'raw'. Default is 'hex'. 'raw' format cannot be used together with the -v option.
+
+When entry name is not specified all SMDB entries will be displayed. This implies verbose output.
