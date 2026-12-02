@@ -3,11 +3,14 @@
 
   var byId = function (id) { return document.getElementById(id); };
   var lastUpdate = 0;
+  var previousUpdate = 0;
+  var updateInterval = 0;
   var socket = null;
   var reconnectTimer = null;
 
   function setText(id, value, decimals) {
     var element = byId(id);
+    if (!element) return;
     if (value === null || value === undefined || value === "") {
       element.textContent = "--";
       return;
@@ -17,10 +20,21 @@
   }
 
   function render(data) {
-    if (!data || data.error) return;
+    if (!data || data.error) {
+      if (data && data.error) {
+        byId("dataAge").textContent = "COLLECTOR ERROR";
+      }
+      return;
+    }
 
-    // VehicleSpeed is passed through unchanged for the first live test.
-    // We will verify its units/scaling against the factory speedometer.
+    var receivedAt = Date.now();
+    if (previousUpdate) {
+      updateInterval = receivedAt - previousUpdate;
+    }
+    previousUpdate = receivedAt;
+    lastUpdate = receivedAt;
+
+    // VehicleSpeed remains unscaled until checked against the factory display.
     var speed = Number(data.vehicle_speed_kmh);
     if (data.vehicle_speed_kmh !== null && isFinite(speed)) {
       setText("speedValue", speed, 0);
@@ -41,21 +55,36 @@
     setText("fuelValue", data.fuel_raw, 0);
     setText("acceleratorValue", data.accelerator_raw, 0);
 
-    lastUpdate = Date.now();
-    byId("dataAge").textContent = "LIVE SNAPSHOT RECEIVED";
+    var intervalText = updateInterval ? (updateInterval / 1000).toFixed(2) + "s" : "--";
+    var cycleText = (data.cycle_ms !== null && data.cycle_ms !== undefined)
+      ? Math.round(Number(data.cycle_ms)) + "ms read" : "-- read";
+    byId("dataAge").textContent = "LIVE · " + intervalText + " update · " + cycleText;
+    byId("statusDot").className = "status-dot live";
+    byId("connectionText").textContent = "LIVE DATA";
+  }
+
+  function scheduleReconnect() {
+    if (reconnectTimer === null) {
+      reconnectTimer = window.setTimeout(function () {
+        reconnectTimer = null;
+        connect();
+      }, 2000);
+    }
   }
 
   function connect() {
     if (!("WebSocket" in window)) {
+      byId("statusDot").className = "status-dot";
       byId("connectionText").textContent = "WEBSOCKET UNAVAILABLE";
       return;
     }
 
     try {
+      // The dashboard runs on the CMU, so localhost is the CMU itself.
       socket = new WebSocket("ws://127.0.0.1:9970/");
       socket.onopen = function () {
         byId("statusDot").className = "status-dot live";
-        byId("connectionText").textContent = "LIVE DATA";
+        byId("connectionText").textContent = "CONNECTED";
       };
       socket.onmessage = function (event) {
         try {
@@ -67,19 +96,14 @@
       socket.onclose = function () {
         byId("statusDot").className = "status-dot";
         byId("connectionText").textContent = "RECONNECTING";
-        if (reconnectTimer === null) {
-          reconnectTimer = window.setTimeout(function () {
-            reconnectTimer = null;
-            connect();
-          }, 2000);
-        }
+        scheduleReconnect();
       };
       socket.onerror = function () {
         try { socket.close(); } catch (e) {}
       };
     } catch (e) {
       byId("connectionText").textContent = "CONNECTING";
-      window.setTimeout(connect, 2000);
+      scheduleReconnect();
     }
   }
 
