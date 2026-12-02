@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=800, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Mazda Live Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <main class="dashboard">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">M</span><span>MAZDA <small>LIVE DATA</small></span></div>
+      <div class="connection"><span class="status-dot" id="statusDot"></span><span id="connectionText">DEMO MODE</span><span class="separator"></span><span id="clock">--:--</span></div>
+    </header>
+
+    <section class="gauges">
+      <article class="gauge-card speed-card">
+        <div class="gauge-heading"><span>VEHICLE SPEED</span><span class="unit">KM/H</span></div>
+        <div class="gauge-body">
+          <div class="bar-track speed-track">
+            <div class="bar-fill speed-fill" id="speedFill"></div>
+            <div class="bar-ticks"><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="gauge-reading">
+            <div class="big-number" id="speedValue">--</div>
+            <div class="reading-caption">ROAD SPEED</div>
+            <div class="scale-labels"><span>0</span><span>60</span><span>120</span><span>180</span><span>240</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="gauge-card rpm-card">
+        <div class="gauge-heading"><span>ENGINE SPEED</span><span class="unit">RPM</span></div>
+        <div class="gauge-body">
+          <div class="bar-track rpm-track">
+            <div class="bar-fill rpm-fill" id="rpmFill"></div>
+            <div class="bar-ticks"><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="gauge-reading">
+            <div class="big-number" id="rpmValue">--</div>
+            <div class="reading-caption">ENGINE RPM</div>
+            <div class="scale-labels"><span>0</span><span>2K</span><span>4K</span><span>6K</span><span>8K</span></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="telemetry">
+      <div class="telemetry-item"><span class="metric-label">COOLANT</span><strong id="coolantValue">--</strong><small>°C</small></div>
+      <div class="telemetry-item"><span class="metric-label">ENGINE LOAD</span><strong id="loadValue">--</strong><small>%</small></div>
+      <div class="telemetry-item gear-item"><span class="metric-label">GEAR</span><strong id="gearValue">--</strong><small>POSITION</small></div>
+      <div class="telemetry-item"><span class="metric-label">TRIP</span><strong id="tripValue">--</strong><small>KM</small></div>
+      <div class="telemetry-item"><span class="metric-label">STEERING</span><strong id="steeringValue">--</strong><small>°</small></div>
+      <div class="telemetry-item"><span class="metric-label">FUEL</span><strong id="fuelValue">--</strong><small>%</small></div>
+      <div class="telemetry-item"><span class="metric-label">ACCELERATOR</span><strong id="acceleratorValue">--</strong><small>%</small></div>
+    </section>
+    <footer class="footer"><span id="dataAge">Waiting for vehicle data</span><span>MAZDA CONNECT · DASHBOARD CONCEPT</span></footer>
+  </main>
+  <script src="dashboard.js"></script>
+</body>
+</html>
