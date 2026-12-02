@@ -1,0 +1,139 @@
+===== CUSTOM APPLICATION LOADER REFERENCES =====
+/tmp/mnt/resources/aio/mzd-casdk/apps/app.breakout/app.js:35:CustomApplicationsHandler.register("app.breakout", new CustomApplication({
+/tmp/mnt/resources/aio/mzd-casdk/apps/app.clock/app.js:13:CustomApplicationsHandler.register("app.clock", new CustomApplication({
+/tmp/mnt/resources/aio/mzd-casdk/apps/app.tetris/app.js:35:CustomApplicationsHandler.register("app.tetris", new CustomApplication({
+/tmp/mnt/resources/aio/mzd-casdk/apps/app.gpsspeed/app.js:37:CustomApplicationsHandler.register('app.gpsspeed', new CustomApplication({
+/tmp/mnt/resources/aio/mzd-casdk/apps/app.snake/app.js:35:CustomApplicationsHandler.register("app.snake", new CustomApplication({
+/tmp/mnt/resources/aio/mzd-casdk/apps/app.vdd/app.js:35:CustomApplicationsHandler.register("app.vdd", new CustomApplication({
+/tmp/mnt/resources/aio/mzd-casdk/apps/apps.js:1:var CustomApplications = [
+/tmp/mnt/resources/aio/mzd-casdk/templates/SurfaceTmplt/js/SurfaceTmplt.js:68:  this.application = CustomApplicationsHandler.getCurrentApplication(true);
+/tmp/mnt/resources/aio/mzd-casdk/templates/SurfaceTmplt/js/SurfaceTmplt.js:136:    CustomApplicationsHandler.sleep(this.application);
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:1436:      CustomApplicationsHandler.notifyDataChange(id, this.data[id]);
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:1469:        if (CustomApplicationsHandler.currentApplicationId) {
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:2325: * (CustomApplicationsHandler)
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:2330:var CustomApplicationsHandler = {
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:2393:            if (typeof(CustomApplications) != "undefined") {
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:2397:                this.loader.fromFormatted("{0}/app.js", CustomApplications),
+===== APP PATH REFERENCES =====
+/tmp/mnt/resources/aio/mzd-casdk/apps/app.clock/app.js:127:        $('.StatusBarCtrlDomainIcon').css({ "backgroundImage": "url(apps/custom/apps/app.clock/app.png)" });
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:2346:    applications: 'apps/custom/apps/',
+===== RUNTIME APP LOADING =====
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:34:var CustomApplication = (function() {
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:37:   * The CustomApplication class is used as base class for all applications and defines the
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:49:   * @name  CustomApplication
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:53:  function CustomApplication(application) {
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:63:  CustomApplication.prototype = /** @lends CustomApplication.prototype */ {
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:174:          CustomApplicationLog.debug.apply(CustomApplicationLog, this.__toArray(arguments));
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:179:          CustomApplicationLog.info.apply(CustomApplicationLog, this.__toArray(arguments));
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:184:          CustomApplicationLog.error.apply(CustomApplicationLog, this.__toArray(arguments));
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:213:      this.is = CustomApplicationHelpers.is();
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:214:      this.sprintr = CustomApplicationHelpers.sprintr;
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:232:      this.__region = CustomApplicationDataHandler.get(VehicleData.general.region, 'eu').value;
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:247:        this.canvas = $("<div/>").addClass("CustomApplicationCanvas").attr("app", this.id);
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:303:        if (this.require.js && !this.is.empty(this.require.js)) {
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:305:          CustomApplicationResourceLoader.loadJavascript(this.require.js, this.location, function() {
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:314:          CustomApplicationResourceLoader.loadCSS(this.require.css, this.location, function() {
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:323:          CustomApplicationResourceLoader.loadImages(this.require.images, this.location, function(loadedImages) {
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:342:     * Called by the CustomApplication Surface when the application receives the focus. It executes
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:378:     * Called by the CustomApplication Surface when the application losses it's focus. It executes
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:485:              this.__notify(id, CustomApplicationDataHandler.get(id), true);
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:507:     * Executed when the CustomApplicationDataHandler has updated it's values
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:569:     * Returns a value from the setting structure of the CustomApplication
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:1051:  return CustomApplication;
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:1192:var CustomApplicationDataProcessors = {
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:1217: * (CustomApplicationDataHandler)
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:1222:var CustomApplicationDataHandler = {
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:1346:    if (CustomApplicationHelpers.is().object(id)) {
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:1408:    //CustomApplicationLog.debug(this.__name, "Setting new value", {id: id, available: this.data[id] ? true : false, value: value});
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:1426:      if (CustomApplicationDataProcessors[id]) {
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:1427:        value = CustomApplicationDataProcessors[id](value);
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:1436:      CustomApplicationsHandler.notifyDataChange(id, this.data[id]);
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:1469:        if (CustomApplicationsHandler.currentApplicationId) {
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:1490:    //CustomApplicationLog.debug(this.__name, "Retrieving data tables");
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:1500:          if (CustomApplicationHelpers.is().fn(callback)) {
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:1534:        //CustomApplicationLog.debug(this.__name, "Preparing table for parsing", {table: table.table});
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:1543:          case CustomApplicationHelpers.is().object(table.data):
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:1574:            //CustomApplicationLog.debug(this.__name, "Loading table data from file", {table: table.table, location: location});
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:1583:                //CustomApplicationLog.debug(this.__name, "Table data loaded", {table: table.table, loaded: loaded, toload: toload});
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:1609:            CustomApplicationLog.error(this.__name, "Unsupported table type", { table: table.table });
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:1816: * (CustomApplicationHelpers)
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:1821:var CustomApplicationHelpers = {
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:1977: * (CustomApplicationLog)
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:1982:var CustomApplicationLog = {
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:2051:              case CustomApplicationHelpers.is().iterable(value):
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:2053:                CustomApplicationHelpers.iterate(value, function(key, value, obj) {
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:2055:                  msg.push(obj ? CustomApplicationHelpers.sprintr("[{0}={1}]", key, value) : CustomApplicationHelpers.sprintr("[{0}]", value));
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:2084:            CustomApplicationHelpers.sprintr("%c[{0}] [{1}] ", (new Date(framework.common.getCurrentTime())).toDateString(), values[0]) +
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:2085:            CustomApplicationHelpers.sprintr("%c{0}", msg.join(" ")),
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:2087:            CustomApplicationHelpers.sprintr("color:{0}", color)
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:2123: * (CustomApplicationResourceLoader)
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:2128:var CustomApplicationResourceLoader = {
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:2195:      items[index] = CustomApplicationHelpers.sprintr(format, value);
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:2215:    this.logger = CustomApplicationLog;
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:2218:    if (CustomApplicationHelpers.is().object(items)) {
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:2234:      if (!CustomApplicationHelpers.is().array(items)) items = [items];
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:2242:          if (CustomApplicationHelpers.is().fn(callback)) {
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:2282:            if (CustomApplicationHelpers.is().fn(callback)) callback();
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:2325: * (CustomApplicationsHandler)
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:2330:var CustomApplicationsHandler = {
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:2368:    this.loader = CustomApplicationResourceLoader;
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:2370:    this.log = CustomApplicationLog;
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:2393:            if (typeof(CustomApplications) != "undefined") {
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:2397:                this.loader.fromFormatted("{0}/app.js", CustomApplications),
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:2401:                  CustomApplicationDataHandler.initialize();
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:2469:    if (CustomApplicationHelpers.is().object(id)) {
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:2556:    return CustomApplicationHelpers.iterate(this.applications, function(id, application) {
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js:2568:          mmuiEvent: 'SelectCustomApplication',
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.css:27: * CustomApplicationCanvas
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.css:29:.CustomApplicationCanvas {
+===== WRITABLE STORAGE =====
+total 1316
+drwxr-xr-x   49 root     root          4096 Jan  1 00:06 .
+drwxr-xr-x    8 root     root           160 Jan  1 00:00 ..
+srwxrwxrwx    1 root     root             0 Jan  1 00:00 JVMM_DEBUG.sfd
+srwxrwxrwx    1 root     root             0 Jan  1 00:00 JVMM_NAVI_DATA1.sfd
+srwxrwxrwx    1 root     root             0 Jan  1 00:00 JVMM_NAVI_DATA2.sfd
+srwxrwxrwx    1 root     root             0 Jan  1 00:00 JVMM_NAVI_SIGNAL.sfd
+srwxrwxrwx    1 root     root             0 Jan  1 00:00 JVMM_RS485.sfd
+-rw-rw-rw-    1 root     root            27 Jan  1 00:00 UplinkNaviInfo.bin
+lrwxrwxrwx    1 root     root            20 Jan  1 00:00 asound.conf -> /etc/asound.conf.LHD
+drwxrwxrwx    3 root     root          4096 Jan  1 00:00 com
+-rw-rw-rw-    1 root     root           646 Jan  1 00:33 cpp_time_events.bin
+lrwxrwxrwx    1 root     root            30 Jan  1 00:00 debug_options.ini -> /jci/nng/NNG_debugging_OFF.ini
+drwxrwxrwx   16 root     root          4096 Jan  1 00:06 devmgr
+lrwxrwxrwx    1 root     root            28 Jan  1 00:00 dsp.xml -> /jci/dsp/dsp_J36A-NoBose.xml
+drwxrwxrwx    2 root     root          4096 Jan  1 00:00 gracenoteCoverArt_save
+drwxrwxrwx   19 root     root          4096 Jan  1 00:02 gracenotedb_save
+-rw-------    1 root     root         68065 Jan  1 00:00 gst.registry.arm.bin
+drwxrwxrwx    3 root     root          4096 Jan  1 00:28 integration
+drwxrwxr-x    3 root     root          4096 Jan  1 00:00 itt
+drwxrwxrwx    3 root     root          4096 Jan  1 00:00 log
+-rw-rw-rw-    1 root     root          2450 Jan  1 00:02 lot_objects.xml
+-rw-r--r--    1 root     root           427 Jan  1 00:04 mazda-broadcast.sh
+-rw-r--r--    1 root     root          3312 Jan  1 00:22 mazda-collector-daemon.sh
+-rwxr-xr-x    1 root     root          2746 Jan  1  1970 mazda-collector.sh
+drwxr-xr-x    7 root     root          4096 Jan  1 00:37 mazda-service
+-rw-r--r--    1 root     root          2033 Jan  1 00:04 mazda-service.sh
+-rw-r--r--    1 root     root        164864 Jan  1 00:02 media.db
+drwxrwxrwx    3 root     root          4096 Jan  1 00:00 natp
+lrwxrwxrwx    1 root     root             8 Jan  1 00:00 navi -> /jci/nng
+drwxrwxrwx    3 root     root          4096 Jan  1 00:02 nms
+drwxrwxrwx    7 root     root          4096 Jan  1 00:04 phonebook
+-rw-rw-rw-    1 root     root         13947 Jan  1 00:04 ps_info.out
+drwxrwxrwx    3 root     root          4096 Jan  1 00:02 radio
+drwx------   11 root     root          4096 Jan  1 00:39 save
+drwxrwxrwx    8 root     root          4096 Jan  1 00:04 screenshots
+-rw-rw-rw-    1 root     root          3444 Jan  1 00:02 smdb_traffic_stm.dat
+-rw-rw-rw-    1 root     root          1004 Jan  1 00:02 smdb_vdm_driverid_history.dat
+-rw-rw-rw-    1 root     root           864 Jan  1 00:02 smdb_vdm_history_data.dat
+-rw-rw-rw-    1 root     root           768 Jan  1 00:02 smdb_vdm_idm_history.dat
+-rw-rw-rw-    1 root     root        645084 Jan  1 00:14 smdb_vdm_vdt_5000DrvLog_data.dat
+-rw-rw-rw-    1 root     root        208680 Jan  1 00:02 smdb_vdm_vdt_history_data.dat
+-rw-rw-rw-    1 root     root          1172 Jan  1 00:02 smdb_vdm_vdt_settings_data.dat
+-rw-rw-rw-    1 root     root          2252 Jan  1 00:01 smdb_vdm_vdt_warninglamp_history_data.dat
+-rw-rw-rw-    1 root     root          2108 Jan  1 00:02 smdb_vdt_smdb.dat
+drwxr-xr-x    5 root     root          4096 Jan  1 00:18 stationlogo
+drwxrwxrwx    3 root     root          4096 Jan  1 00:00 stm_data
+-rw-rw-rw-    1 root     root         80414 Jan  1 00:04 thread_info.out
+-rw-rw-rw-    1 root     root         19195 Jan  1 00:04 top_info.out
+drwxrwxrwx    7 root     root          4096 Jan  1 00:01 vdt
