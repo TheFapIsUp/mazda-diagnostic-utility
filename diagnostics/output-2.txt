@@ -1,0 +1,282 @@
+========== CASDK SYSTEM FILES ==========
+/jci/casdk/vdt60s.sh
+/jci/casdk/vdt300s.sh
+/jci/casdk/casdk.aio
+/jci/casdk/vdt1s.sh
+/jci/casdk/vdtol.sh
+
+========== SPEEDOMETER STARTUP ==========
+/* jshint -W116, -W117 */
+// See speedometer-config.js for user config
+var enableSmallSbSpeedo = true;
+var isMPH = false;
+var language = 'EN';
+var fuelEffunit_kml = false;
+var noNavSD = false;
+var hideSbSpeedoSBN = true;
+var black_background_opacity = 0.0;
+var original_background_image = true;
+var startAnalog = true;
+var barSpeedometerMod = false;
+var speedMod = true;
+var engineSpeedBar = false;
+var hideSpeedBar = false;
+var speedAnimation = true;
+var tempIsF = false;
+var spdLrgTxt = false;
+var analogColor = 'Red';
+var speedometerTheme = 0;
+var sbFuelBar = false;
+var sbHideInApp = true;
+var sbfbPos = '';
+var SbMain = 'gpsSpeedValue';
+var SbVal1 = 'gpsHeading';
+var SbVal2 = 'gpsAltitudeValue';
+var sbInterval = 5000;
+var fuelBarColor_80to100 = '#00ff96';
+var fuelBarColor_60to80 = '#0096ff';
+var fuelBarColor_40to60 = '#9600ff';
+var fuelBarColor_20to40 = '#ff9600';
+var fuelBarColor_0to20 = '#ff0096';
+var fuelGaugeFactor = 50;
+var fuelGaugeValueSuffix = "L";
+if (fuelGaugeValueSuffix === "%" || fuelGaugeFactor === undefined) {
+  fuelGaugeFactor = 100;
+  fuelGaugeValueSuffix = "%";
+}
+// try not to make changes to the lines below
+if (!window.jQuery) {
+  utility.loadScript("addon-common/jquery.min.js");
+}
+framework.transitionsObj._genObj._TEMPLATE_CATEGORIES_TABLE.SpeedoMeterTmplt = "Detail with UMP";
+framework.transitionsObj._genObj._TEMPLATE_CATEGORIES_TABLE.SpeedBarTmplt = "Detail with UMP";
+framework.transitionsObj._genObj._TEMPLATE_CATEGORIES_TABLE.StartTmplt = "Detail with Back";
+
+function SbSpeedo() {
+  $('head').prepend($('<link rel="stylesheet" type="text/css" />').attr('href', 'apps/_speedometer/css/StatusBarSpeedometer.css'));
+  $('<div id="SbSpeedo"><div class="' + SbVal1 + ' SbVal1"></div><div class="' + SbVal2 + ' SbVal2"></div><div class="' + SbMain + ' SbMain">0</div><div class="speedUnit SbUnit"></div></div>').appendTo('body');
+  if (sbFuelBar) {
+    $('<div id="Sbfuel-bar-wrapper" class="fuel-bar-wrapper ' + sbfbPos + '"><div id="Sbfuel-bar-container" class="fuel-bar-container"><span id="Sbfuel-bar" class="fuel-bar" style="width: 100%;"></span></div></div>').appendTo('body');
+  }
+  if (isMPH) {
+    $('.speedUnit').text('mph');
+  } else if (language === 'TR') {
+    $('.speedUnit').text('km/s');
+  } else {
+    $('.speedUnit').text('km/h');
+  }
+  $('.StatusBarCtrlClock, #SbSpeedo').click(function() {
+    var sbVis = $('#SbSpeedo').is(':visible');
+    $('#SbSpeedo, #Sbfuel-bar-wrapper').fadeToggle();
+    sbVis ? $('#SbSpeedo').addClass('stayHidden') : $('#SbSpeedo').removeClass('stayHidden');
+  });
+  setInterval(function() {
+    if (framework.getCurrentApp() === 'backupparking') {
+      $('#SbSpeedo, #Sbfuel-bar-wrapper').addClass('parking');
+      $('#SbSpeedo .SbVal1, #SbSpeedo .SbVal2').fadeIn();
+    } else {
+      $('#SbSpeedo, #Sbfuel-bar-wrapper').removeClass('parking');
+    }
+  }, 1000);
+}
+setTimeout(function() {
+  $.getScript("apps/_speedometer/js/speedometer.js", function() {
+    LoadSpeedoTemplate();
+    if (enableSmallSbSpeedo) {
+      SbSpeedo();
+    }
+  });
+}, 5000);
+if (enableSmallSbSpeedo && StatusBarCtrl) {
+  StatusBarCtrl.prototype.setSbnDisplayed = function(flag) {
+    log.debug("StatusBarCtrl.setSbnDisplayed(" + flag + ")");
+    var SbSpeedo = document.getElementById('SbSpeedo');
+    if (flag === true) {
+      // Hide app name and icons
+      this._domainIconDiv.style.opacity = 0;
+      this._appNameDiv.style.opacity = 0;
+      // hide Statusbar speedometer
+      if (hideSbSpeedoSBN) $('#SbSpeedo').fadeOut(100);
+    } else {
+      // Restore app name and icons
+      this._domainIconDiv.style.opacity = 1;
+      this._appNameDiv.style.opacity = 1;
+      // and Statusbar speedometer
+      if (hideSbSpeedoSBN && !$(SbSpeedo).hasClass('stayHidden')) $('#SbSpeedo').fadeIn(400);
+    }
+  };
+}
+
+========== SPEEDOMETER TEMPLATE INFO ==========
+location
+/jci/gui/apps/_speedometer/templates/SpeedoMeter
+========== SPEEDOMETER START SCRIPT ==========
+#!/bin/sh
+
+while read action
+do
+    break
+done
+
+## Vehicle Data (.5 seconds)
+## ================================================================================================
+if [ "${action}" == "vehicleData" ]
+then
+    while true
+    do
+      GPS=$(/usr/bin/dbus-send --print-reply --address=unix:path=/tmp/dbus_service_socket --type=method_call --dest=com.jci.lds.data /com/jci/lds/data com.jci.lds.data.GetPosition)
+
+      set -- $(printf '%s\n' "$GPS" | awk '
+      NR==4 {lat=$2}
+      NR==5 {lon=$2}
+      NR==6 {alt=$2}
+      NR==7 {head=$2}
+      NR==8 {speed=$2}
+      END {print speed, alt, head, lat, lon}
+      ')
+      
+      GPSSPEED=$1
+      ALTITUDE=$2
+      HEADING=$3
+      LATITUDE=$4
+      LONGITUDE=$5
+      RPM=`smdb-read -n vdm_vdt_current_data -e EngineSpeed`
+      DIST=`smdb-read -n vdm -e PID_Drv1Dstnc_curr`
+      SPEED=`smdb-read -n vdm_vdt_current_data -e VehicleSpeed`
+      ENGLOAD=`smdb-read -n vdm_vdt_current_data -e EngineLoad`
+      LPOS=`smdb-read -n vdm_vdt_current_data -e TransmChangeLeverPosition`
+      echo "vehicleData#${SPEED}#${RPM}#${DIST}#${GPSSPEED}#${ALTITUDE}#${HEADING}#${LATITUDE}#${LONGITUDE}#${ENGLOAD}#${LPOS}"
+      sleep 0.25
+    done
+fi
+
+## Environment Data
+## ================================================================================================
+if [ "${action}" == "envData" ]
+then
+  while true
+  do
+    FUELGAGE=`smdb-read -n vdm_vdt_current_data -e FuelGaugePosition`
+    FUELEFF=`smdb-read -n vdm -e Drv1AvlFuelE`
+    TOTFUELEFF=`smdb-read -n vdm_vdt_history_data -e TotAvlFuelE`
+    AVGFUEL=`smdb-read -n vdm_history_data -e HVD_CumAvgFuelEff_curr`
+    CTMP=`smdb-read -n vdm_vdt_current_data -e EngClnt_Te_Actl`
+    ITMP=`smdb-read -n vdm_vdt_current_data -e DR_IntakeAirTemp`
+    OTMP=`smdb-read -n vdm_vdt_current_data -e Out-CarTemperature`
+   # LTMP=`smdb-read -n vdm_vdt_current_data -e Out-CarTemperature`
+    BATSOC=`smdb-read -n vdm_vdt_current_data -e Battery_StateOfCharge`
+   # BATSOC=`smdb-read -n vdm_vdt_current_data -e BattTracSoc_Pc_Actl`
+    GPOS=`smdb-read -n vdm_vdt_current_data -e TransmissionGearPosition`
+    echo "envData#${FUELEFF}#${TOTFUELEFF}#${AVGFUEL}#${OTMP}#${ITMP}#${CTMP}#${GPOS}#${FUELGAGE}#${BATSOC}"
+    sleep 3.0
+  done
+fi
+
+## Deprecated functions ***************************************************************************
+## NO LONGER USED *********************************************************************************
+## Vehicle Speed
+## ================================================================================================
+if [ "${action}" == "vehicleSpeed" ]
+then
+    while true
+    do
+        SPEED=`smdb-read -n vdm_vdt_current_data -e VehicleSpeed`
+        echo "vehicleSpeed#${SPEED}"
+        sleep 0.5
+    done
+fi
+
+## Fuel Efficiency
+## ================================================================================================
+if [ "${action}" == "fuelEfficiency" ]
+then
+    while true
+    do
+        FUELEFF=`smdb-read -n vdm -e Drv1AvlFuelE`
+        echo "fuelEfficiency#${FUELEFF}"
+        sleep 3.0
+    done
+fi
+
+## Total Fuel Efficiency
+## ================================================================================================
+if [ "${action}" == "totfuelEfficiency" ]
+then
+    while true
+    do
+        TOTFUELEFF=`smdb-read -n vdm_vdt_history_data -e TotAvlFuelE`
+        echo "totfuelEff#${TOTFUELEFF}"
+        sleep 3.0
+    done
+fi
+
+## Drive Distance
+## ================================================================================================
+if [ "${action}" == "drivedist" ]
+then
+    while true
+    do
+        DIST=`smdb-read -n vdm -e PID_Drv1Dstnc_curr`
+        echo "drivedist#${DIST}"
+        sleep 0.5
+    done
+fi
+
+## GPS Data
+## ================================================================================================
+if [ "${action}" == "gpsdata" ]
+then
+    while true
+    do
+
+        GPS=$(/usr/bin/dbus-send --print-reply --address=unix:path=/tmp/dbus_service_socket --type=method_call --dest=com.jci.lds.data /com/jci/lds/data com.jci.lds.data.GetPosition)
+
+        GPSSPEED=$(echo "$GPS" | awk 'NR==8{print $2}')
+        ALTITUDE=$(echo "$GPS" | awk 'NR==6{print $2}')
+        HEADING=$(echo "$GPS" | awk 'NR==7{print $2}')
+        LATITUDE=$(echo "$GPS" | awk 'NR==4{print $2}')
+        LONGITUDE=$(echo "$GPS" | awk 'NR==5{print $2}')
+
+        echo "gpsdata#${GPSSPEED}#${ALTITUDE}#${HEADING}#${LATITUDE}#${LONGITUDE}"
+        sleep 0.5
+
+    done
+fi
+
+## Engine RPM
+## ================================================================================================
+if [ "${action}" == "engineSpeed" ]
+then
+    while true
+    do
+        RPM=`smdb-read -n vdm_vdt_current_data -e EngineSpeed`
+        echo "engineSpeed#${RPM}"
+        sleep 0.5
+    done
+fi
+
+## Outside, Intake, & Coolant Temperatures
+## ================================================================================================
+if [ "${action}" == "temperature" ]
+then
+    while true
+    do
+        CTMP=`smdb-read -n vdm_vdt_current_data -e EngClnt_Te_Actl`
+        ITMP=`smdb-read -n vdm_vdt_current_data -e DR_IntakeAirTemp`
+        OTMP=`smdb-read -n vdm_vdt_current_data -e Out-CarTemperature`
+        echo "temperature#${OTMP}#${ITMP}#${CTMP}"
+        sleep 5
+    done
+fi
+
+## Gear Position
+## ================================================================================================
+if [ "${action}" == "gearPos" ]
+then
+  while true
+  do
+    GPOS=`smdb-read -n vdm_vdt_current_data -e TransmissionGearPosition`
+    echo "gearPos#${GPOS}"
+    sleep 3
+  done
+fi
