@@ -1,0 +1,85 @@
+===== GUI APPS =====
+total 168
+drwxrwxrwx   42 root     root          4096 Nov 16  2019 .
+drwxrwxrwx    8 root     root          4096 Nov 16  2019 ..
+drwxrwxrwx    8 root     root          4096 Nov 16  2019 _speedometer
+drwxrwxrwx    6 root     root          4096 Nov 16  2019 _videoplayer
+drwxrwxrwx    5 root     root          4096 Nov 16  2019 aharadio
+drwxrwxrwx    4 1018     3015          4096 Jan  1 00:01 amradio
+drwxrwxrwx    4 root     root          4096 Nov 16  2019 audiosettings
+drwxrwxrwx    4 1018     3015          4096 Jan  1 00:01 auxin
+drwxrwxrwx    4 1018     3015          4096 Jan  1 00:01 backupparking
+drwxrwxrwx    4 1018     3015          4096 Jan  1 00:01 btaudio
+drwxrwxrwx    5 1018     3015          4096 Jan  1 00:01 btpairing
+drwxrwxrwx    5 root     root          4096 Nov 16  2019 cd
+drwxrwxrwx    5 root     root          4096 Nov 16  2019 contacts
+lrwxrwxrwx    1 root     root            32 Nov 17  2019 custom -> /tmp/mnt/resources/aio/mzd-casdk
+drwxrwxrwx    5 root     root          4096 Nov 16  2019 dab
+drwxrwxrwx    6 1018     3015          4096 Jan  1 00:01 diag
+drwxrwxrwx    3 1018     3015          4096 Jan  1 00:01 driverid
+drwxrwxrwx    6 root     root          4096 Nov 16  2019 dvd
+drwxrwxrwx    7 root     root          4096 Nov 16  2019 ecoenergy
+drwxrwxrwx    4 1018     3015          4096 Jan  1 00:01 email
+drwxrwxrwx    6 root     root          4096 Nov 16  2019 emnavi
+drwxrwxrwx    4 1018     3015          4096 Jan  1 00:01 favorites
+drwxrwxrwx    5 root     root          4096 Nov 16  2019 fmradio
+drwxrwxrwx    5 root     root          4096 Nov 16  2019 hdtrafficimage
+drwxrwxrwx    7 root     root          4096 Nov 16  2019 idm
+drwxrwxrwx    4 1018     3015          4096 Jan  1 00:01 mobile911
+drwxrwxrwx    4 1018     3015          4096 Jan  1 00:01 netmgmt
+drwxrwxrwx    5 root     root          4096 Nov 16  2019 pandora
+drwxrwxrwx    4 1018     3015          4096 Jan  1 00:01 phone
+drwxrwxrwx    4 1018     3015          4096 Jan  1 00:01 satradio
+drwxrwxrwx    4 root     root          4096 Nov 16  2019 schedmaint
+drwxrwxrwx    4 1018     3015          4096 Jan  1 00:01 sms
+drwxrwxrwx    5 root     root          4096 Nov 16  2019 stitcher
+drwxrwxrwx    6 root     root          4096 Nov 16  2019 syssettings
+drwxrwxrwx    7 root     root          4096 Nov 16  2019 system
+drwxrwxrwx    4 1018     3015          4096 Jan  1 00:01 sysupdate
+drwxrwxrwx    3 1018     3015          4096 Jan  1 00:01 tutorial
+drwxrwxrwx    4 1018     3015          4096 Jan  1 00:01 tv
+drwxrwxrwx    5 root     root          4096 Nov 16  2019 usbaudio
+drwxrwxrwx    3 1018     3015          4096 Jan  1 00:01 vdt
+drwxrwxrwx    4 1018     3015          4096 Jan  1 00:01 vehsettings
+drwxrwxrwx    5 root     root          4096 Nov 16  2019 warnguide
+===== CUSTOM APPS LINK =====
+lrwxrwxrwx    1 root     root            32 Nov 17  2019 /jci/gui/apps/custom -> /tmp/mnt/resources/aio/mzd-casdk
+===== CASDK ROOT =====
+total 4
+drwxrwxrwx    8 root     root           512 Nov 17  2019 .
+drwxrwxrwx    4 root     root           512 Nov 17  2019 ..
+drwxrwxrwx    9 root     root           512 Nov 17  2019 apps
+drwxrwxrwx    3 root     root           512 Nov 17  2019 css
+lrwxrwxrwx    1 root     root             9 Nov 17  2019 data -> /tmp/root
+drwxrwxrwx    3 root     root           512 Nov 17  2019 js
+drwxrwxrwx    5 root     root           512 Nov 17  2019 runtime
+drwxrwxrwx    3 root     root           512 Nov 17  2019 templates
+===== CASDK FILES =====
+/tmp/mnt/resources/aio/mzd-casdk/apps/app.breakout/breakout.js
+/tmp/mnt/resources/aio/mzd-casdk/apps/app.breakout/app.js
+/tmp/mnt/resources/aio/mzd-casdk/apps/app.breakout/app.png
+/tmp/mnt/resources/aio/mzd-casdk/apps/app.breakout/app.css
+/tmp/mnt/resources/aio/mzd-casdk/apps/app.clock/app.js
+/tmp/mnt/resources/aio/mzd-casdk/apps/app.clock/app.png
+/tmp/mnt/resources/aio/mzd-casdk/apps/app.clock/app.css
+/tmp/mnt/resources/aio/mzd-casdk/apps/app.tetris/tetris.js
+/tmp/mnt/resources/aio/mzd-casdk/apps/app.tetris/app.js
+/tmp/mnt/resources/aio/mzd-casdk/apps/app.tetris/app.png
+/tmp/mnt/resources/aio/mzd-casdk/apps/app.tetris/app.css
+/tmp/mnt/resources/aio/mzd-casdk/apps/app.gpsspeed/app.json
+/tmp/mnt/resources/aio/mzd-casdk/apps/app.gpsspeed/app.js
+/tmp/mnt/resources/aio/mzd-casdk/apps/app.gpsspeed/app.png
+/tmp/mnt/resources/aio/mzd-casdk/apps/app.gpsspeed/app.css
+/tmp/mnt/resources/aio/mzd-casdk/apps/app.snake/app.js
+/tmp/mnt/resources/aio/mzd-casdk/apps/app.snake/app.png
+/tmp/mnt/resources/aio/mzd-casdk/apps/app.snake/snake.js
+/tmp/mnt/resources/aio/mzd-casdk/apps/app.snake/app.css
+/tmp/mnt/resources/aio/mzd-casdk/apps/app.vdd/app.js
+/tmp/mnt/resources/aio/mzd-casdk/apps/app.vdd/app.png
+/tmp/mnt/resources/aio/mzd-casdk/apps/app.vdd/app.css
+/tmp/mnt/resources/aio/mzd-casdk/apps/apps.js
+/tmp/mnt/resources/aio/mzd-casdk/js/customApp.js
+/tmp/mnt/resources/aio/mzd-casdk/css/customApp.css
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.js
+/tmp/mnt/resources/aio/mzd-casdk/runtime/runtime.css
+/tmp/mnt/resources/aio/mzd-casdk/runtime/vendor/jquery.js
