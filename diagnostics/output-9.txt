@@ -1,0 +1,100 @@
+/* *
+ * Custom Application SDK for Mazda Connect Infotainment System
+ *
+ * A micro framework that allows to write custom applications for the Mazda Connect Infotainment System
+ * that includes an easy to use abstraction layer to the JCI system.
+ *
+ * Written by Andreas Schwarz (http://github.com/flyandi/mazda-custom-applications-sdk)
+ * Copyright (c) 2016. All rights reserved.
+ *
+ * WARNING: The installation of this application requires modifications to your Mazda Connect system.
+ * If you don't feel comfortable performing these changes, please do not attempt to install this. You might
+ * be ending up with an unusuable system that requires reset by your Dealer. You were warned!
+ *
+ * This program is free software: you can redistribute it and/or modify it under the terms of the
+ * GNU General Public License as published by the Free Software Foundation, either version 3 of the
+ * License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even
+ * the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU General Public License along with this program.
+ * If not, see http://www.gnu.org/licenses/
+ *
+ */
+
+/**
+ * This is the main mini framework file that contains everything to run the custom application environment
+ */
+
+var CUSTOM_APPLICATION_VERSION = '0.0.5';
+
+
+var CustomApplication = (function() {
+
+  /**
+   * The CustomApplication class is used as base class for all applications and defines the
+   * life cycle events and handles all inbound and outbound communication between the custom
+   * application and the Infotainment system.
+   *
+   * This class is initiated during the registration of an custom application and should never be called
+   * by an custom application directly.
+   *
+   * <pre>
+   *  Custom Applications should never call any method prefixed with __ since these methods are actually called and handled by the micro framework itself.
+   * </pre>
+   *
+   * @class
+   * @name  CustomApplication
+   * @param {object} application - The custom application
+   */
+
+  function CustomApplication(application) {
+
+    Object.keys(application).map(function(key) {
+      if (!this[key]) {
+        this[key] = application[key];
+      }
+    }.bind(this));
+
+  }
+
+  CustomApplication.prototype = /** @lends CustomApplication.prototype */ {
+
+    /**
+     * Executes the subscription everytime the value is updated
+     * @type {Number}
+     */
+    ANY: 0,
+
+    /**
+     * Executes the subscription only if the value is changed
+     * @type {Number}
+     */
+    CHANGED: 1,
+
+    /**
+     * Executes the subscription only of the value is greater than the value before
+     * @type {Number}
+     */
+    GREATER: 2,
+
+    /**
+     * Executes the subscription only if the value is lesser than the value before
+     * @type {Number}
+     */
+    LESSER: 3,
+
+    /**
+     * Executes the subscription only of the value is equal to the value before
+     * @type {Number}
+     */
+    EQUAL: 4,
+
+    /**
+     * The context eventId focused
+     * @type {String}
+     */
+    FOCUSED: 'focused',
+
